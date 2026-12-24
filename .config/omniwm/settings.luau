@@ -1,7 +1,6 @@
 --!strict
 -- Hyprland-style layout with the Mac's existing Command-based tiling shortcuts.
 -- This is for Homebrew OmniWM 0.9.6, not the old Nix/TOML trial.
-local workspaces = {}
 local hotkeys = {
     { id = "focus.left", binding = "Command+H" },
     { id = "focus.down", binding = "Command+J" },
@@ -26,12 +25,6 @@ local hotkeys = {
 
 for i = 1, 10 do
     local digit = tostring(i % 10)
-    table.insert(workspaces, {
-        id = string.format("DE115000-0000-4000-8001-%012d", i),
-        name = tostring(i),
-        layoutType = "default",
-        monitorAssignment = { type = i <= 6 and "main" or "secondary" },
-    })
     table.insert(hotkeys, { id = "switchWorkspace." .. tostring(i - 1), binding = "Command+" .. digit })
     table.insert(hotkeys, { id = "moveToWorkspace." .. tostring(i - 1), binding = "Control+Shift+" .. digit })
 end
@@ -40,7 +33,6 @@ return {
     general = {
         defaultLayoutType = "dwindle",
         ipcEnabled = true,
-        -- Start with instant transitions to keep focus/placement easy to verify.
         animationsEnabled = false,
         slideWorkspaceSwitches = false,
     },
@@ -80,7 +72,19 @@ return {
     workspaceBar = { enabled = true },
     windowSwitcher = { enabled = false },
     hotkeys = hotkeys,
-    workspaces = workspaces,
+    -- Keep workspace rows editable by OmniWM's layout-toggle shortcut.
+    workspaces = {
+        { id = "DE115000-0000-4000-8001-000000000001", name = "1", layoutType = "default", monitorAssignment = { type = "main" } },
+        { id = "DE115000-0000-4000-8001-000000000002", name = "2", layoutType = "default", monitorAssignment = { type = "main" } },
+        { id = "DE115000-0000-4000-8001-000000000003", name = "3", layoutType = "default", monitorAssignment = { type = "main" } },
+        { id = "DE115000-0000-4000-8001-000000000004", name = "4", layoutType = "default", monitorAssignment = { type = "main" } },
+        { id = "DE115000-0000-4000-8001-000000000005", name = "5", layoutType = "default", monitorAssignment = { type = "main" } },
+        { id = "DE115000-0000-4000-8001-000000000006", name = "6", layoutType = "default", monitorAssignment = { type = "main" } },
+        { id = "DE115000-0000-4000-8001-000000000007", name = "7", layoutType = "default", monitorAssignment = { type = "secondary" } },
+        { id = "DE115000-0000-4000-8001-000000000008", name = "8", layoutType = "dwindle", monitorAssignment = { type = "secondary" } },
+        { id = "DE115000-0000-4000-8001-000000000009", name = "9", layoutType = "default", monitorAssignment = { type = "secondary" } },
+        { id = "DE115000-0000-4000-8001-000000000010", name = "10", layoutType = "default", monitorAssignment = { type = "secondary" } },
+    },
     appRules = {
         { bundleId = "com.microsoft.Outlook", assignToWorkspace = "1", assignToWorkspaceForAllWindows = true },
         { bundleId = "com.microsoft.teams2", assignToWorkspace = "3", assignToWorkspaceForAllWindows = true },
