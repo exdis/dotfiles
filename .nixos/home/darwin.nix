@@ -1,4 +1,4 @@
-{ lib, pkgs, config, inputs, ... }:
+{ lib, pkgs, config, inputs, legacyAppShortcuts ? true, ... }:
 
 # macOS-specific home-manager configuration. Imports the shared cross-platform
 # module and adds anything that only applies to the Mac.
@@ -66,10 +66,10 @@ in
   # dev.exdis.yabai, NOT via `yabai --start-service`, so kickstart the agent
   # rather than `yabai --restart-service`). `|| true` so activation never fails
   # if they aren't running yet.
-  home.activation.reloadSkhd = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.reloadSkhd = lib.mkIf legacyAppShortcuts (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     /usr/bin/killall -USR1 skhd 2>/dev/null || true
     /bin/launchctl kickstart -k "gui/$(/usr/bin/id -u)/dev.exdis.yabai" 2>/dev/null || true
-  '';
+  '');
 
   # --- herdr (experimental tmux alternative) ----------------------------
   # "agent multiplexer" (Rust) from github:ogulcancelik/herdr, built from the

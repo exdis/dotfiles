@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
+
+let
+  # Re-enable after the OmniWM trial, then rebuild to restore the app shortcuts.
+  legacyAppShortcuts = false;
+in
 
 {
   imports = [
@@ -9,7 +14,7 @@
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
-  home-manager.extraSpecialArgs = { inherit inputs; };
+  home-manager.extraSpecialArgs = { inherit inputs legacyAppShortcuts; };
   home-manager.users.dkolesnikov = import ../../home/darwin.nix;
 
   home-manager.backupFileExtension = "before-hm";
@@ -47,7 +52,7 @@
     };
   };
 
-  launchd.user.agents.skhd = {
+  launchd.user.agents.skhd = lib.mkIf legacyAppShortcuts {
     serviceConfig = {
       Label = "dev.exdis.skhd";
       ProgramArguments = [
@@ -66,7 +71,7 @@
     };
   };
 
-  launchd.user.agents.yabai = {
+  launchd.user.agents.yabai = lib.mkIf legacyAppShortcuts {
     serviceConfig = {
       Label = "dev.exdis.yabai";
       ProgramArguments = [ "/opt/homebrew/bin/yabai" ];

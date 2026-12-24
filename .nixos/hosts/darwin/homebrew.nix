@@ -93,6 +93,7 @@
       "ghostty"
       "git-credential-manager"
       "linearmouse"
+      "omniwm"
       "powershell"
       "raycast"
       "sf-symbols"
