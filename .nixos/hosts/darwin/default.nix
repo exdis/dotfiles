@@ -47,24 +47,6 @@
     };
   };
 
-  launchd.user.agents.komorebi = {
-    serviceConfig = {
-      Label = "dev.exdis.komorebi";
-      ProgramArguments = [
-        "/opt/homebrew/bin/komorebi"
-        "--config"
-        "/Users/dkolesnikov/.config/komorebi/komorebi.active.json"
-      ];
-      RunAtLoad = false;
-      KeepAlive = false;
-      ProcessType = "Interactive";
-      EnvironmentVariables = {
-        PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
-      };
-      StandardOutPath = "/tmp/komorebi.out.log";
-      StandardErrorPath = "/tmp/komorebi.err.log";
-    };
-  };
   launchd.user.agents.skhd = {
     serviceConfig = {
       Label = "dev.exdis.skhd";
@@ -96,28 +78,6 @@
       };
       StandardOutPath = "/tmp/yabai.out.log";
       StandardErrorPath = "/tmp/yabai.err.log";
-    };
-  };
-
-  # komorebi 0.1.0 ignores the static animation setting.
-  launchd.user.agents.komorebi-animations = {
-    serviceConfig = {
-      Label = "dev.exdis.komorebi-animations";
-      ProgramArguments = [
-        "${pkgs.writeShellScript "komorebi-animations-off" ''
-          komorebic=/opt/homebrew/bin/komorebic
-          i=0
-          while [ "$i" -lt 100 ]; do
-            "$komorebic" state >/dev/null 2>&1 && break
-            sleep 0.3; i=$((i + 1))
-          done
-          exec "$komorebic" animation disable
-        ''}"
-      ];
-      RunAtLoad = false;
-      KeepAlive = false;
-      StandardOutPath = "/tmp/komorebi-animations.out.log";
-      StandardErrorPath = "/tmp/komorebi-animations.err.log";
     };
   };
 

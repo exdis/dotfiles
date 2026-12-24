@@ -17,7 +17,6 @@
     taps = [
       "azure/functions"
       "koekeishiya/formulae"
-      "lgug2z/tap"
       "nikitabobko/tap"
       "oven-sh/bun"
       "powershell/tap"
@@ -53,7 +52,6 @@
       "htop"
       "jq"
       "kanata"
-      "lgug2z/tap/komorebi-for-mac"
       "lynx"
       "midnight-commander"
       "mitmproxy"

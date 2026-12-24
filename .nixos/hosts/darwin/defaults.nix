@@ -16,13 +16,11 @@
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark"; # system-wide dark mode
 
-      # Kill macOS's own window open/close/move/resize animation. komorebi moves
-      # and hides (off-screen) windows via the Accessibility API, and macOS
-      # animates those position/size changes -- that's the sliding you still see
-      # on workspace switches even with komorebi's own animations disabled.
+      # Disable macOS's own window animations, including changes made through
+      # the Accessibility API.
       NSAutomaticWindowAnimationsEnabled = false;
       # Near-instant window resize (default ~0.2s). 0.001 = effectively no
-      # animation for AX-driven resizes/moves. Standard yabai/komorebi tweak.
+      # animation for AX-driven resizes/moves.
       NSWindowResizeTime = 0.001;
     };
 
@@ -52,9 +50,7 @@
 
     # --- Spaces --------------------------------------------------------
     # "Displays have separate Spaces" is ON -> each display has its own Spaces
-    # (macOS default). Was previously OFF (spans-displays = true) for the
-    # komorebi/AeroSpace tiling setup; restored to ON now that window management
-    # is moving to Raycast. Takes effect after logout.
+    # (macOS default). Changes to this setting take effect after logout.
     spaces.spans-displays = false;
   };
 }

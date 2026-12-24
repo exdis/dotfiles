@@ -1,5 +1,4 @@
-# skhd -- global app launcher / cross-Space focus hotkeys (standalone; NOT tied
-# to komorebi).
+# skhd -- standalone global app launcher / cross-Space focus hotkeys.
 #
 # cmd+N focuses an app's MAIN window via the yabai-focus helper, which asks the
 # yabai daemon (see hosts/darwin/default.nix + home/yabai/yabairc) to focus the
